@@ -1,0 +1,292 @@
+:root {
+  --navy: #10243f;
+  --navy-deep: #0c1c33;
+  --ink: #142033;
+  --slate: #3e5064;
+  --muted: #d5deea;
+  --orange: #e36a1e;
+  --white: #ffffff;
+  --focus: #e36a1e;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--navy-deep);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.5;
+  font-size: 1.0625rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 5;
+  background: var(--white);
+  color: var(--navy);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+header {
+  background: var(--white);
+  border-bottom: 3px solid var(--orange);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.85rem 0 0.8rem;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 64px;
+  max-width: 100%;
+}
+
+.header-place {
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  flex: 1;
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(227, 106, 30, 0.2), transparent 55%),
+    var(--navy);
+  color: var(--white);
+}
+
+.hero-inner {
+  display: grid;
+  gap: 1.75rem;
+  padding: 2.5rem 0 2.75rem;
+}
+
+h1 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.9rem, 7vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0;
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.offerings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.offerings li {
+  color: var(--white);
+  font-weight: 650;
+}
+
+.offerings li::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 3px;
+  margin-right: 0.5rem;
+  border-radius: 2px;
+  background: var(--orange);
+  vertical-align: middle;
+}
+
+.enquiry {
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 18px;
+  border-top: 4px solid var(--orange);
+  padding: 1.35rem 1.25rem 1.3rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.enquiry h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+address {
+  font-style: normal;
+}
+
+.enquiry p {
+  margin: 0;
+  color: var(--slate);
+}
+
+.mail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0.9rem 0 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .mail:hover {
+    background: #1a3a63;
+  }
+}
+
+.where {
+  font-weight: 650;
+  color: var(--navy);
+}
+
+footer {
+  background: var(--navy-deep);
+  color: #c5d0de;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem 0 1.4rem;
+  font-size: 0.92rem;
+}
+
+.footer-name,
+.footer-meta {
+  margin: 0;
+}
+
+.footer-name {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.domain {
+  letter-spacing: 0.01em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #f3d2b8;
+  color: var(--navy);
+}
+
+@media (min-width: 720px) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.95rem 0;
+  }
+
+  .logo {
+    max-height: 80px;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 880px) and (min-height: 700px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 880px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+    align-items: center;
+    gap: 3rem;
+    padding: 4.5rem 0;
+  }
+
+  .mail {
+    width: auto;
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 379px) {
+  .wrap {
+    width: min(1080px, calc(100% - 1.25rem));
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+}
